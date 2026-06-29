@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hello World</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0f13;
+      --surface: #1a1a24;
+      --accent: #7c6dff;
+      --accent2: #ff6d9e;
+      --text: #e8e8f0;
+      --muted: #6b6b80;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── NAV ── */
+    nav {
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ffffff10;
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #0f0f13cc;
+    }
+    .logo { font-weight: 700; font-size: 1.2rem; letter-spacing: -0.5px; }
+    .logo span { color: var(--accent); }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav a { text-decoration: none; color: var(--muted); font-size: 0.9rem; transition: color .2s; }
+    nav a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, #7c6dff22 0%, transparent 70%);
+      top: -100px; left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: .3rem 1rem;
+      border: 1px solid #7c6dff44;
+      border-radius: 99px;
+      font-size: .78rem;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      background: #7c6dff11;
+      letter-spacing: .5px;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+      letter-spacing: -1px;
+    }
+
+    h1 .gradient {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      max-width: 520px;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 1.05rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .buttons { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+
+    .btn {
+      padding: .75rem 1.8rem;
+      border-radius: 8px;
+      font-size: .95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: transform .15s, box-shadow .15s;
+      text-decoration: none;
+    }
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #5a4dff);
+      color: #fff;
+      box-shadow: 0 4px 20px #7c6dff44;
+    }
+    .btn-primary:hover { box-shadow: 0 6px 28px #7c6dff66; }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid #ffffff20;
+    }
+    .btn-outline:hover { border-color: #ffffff44; background: #ffffff08; }
+
+    /* ── CARDS ── */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
+      padding: 0 2rem 5rem;
+      max-width: 960px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid #ffffff0d;
+      border-radius: 12px;
+      padding: 1.8rem;
+      transition: border-color .2s, transform .2s;
+    }
+    .card:hover { border-color: #7c6dff44; transform: translateY(-4px); }
+
+    .card-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 { font-size: 1rem; margin-bottom: .5rem; }
+    .card p { font-size: .88rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: .8rem;
+      color: var(--muted);
+      border-top: 1px solid #ffffff08;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">my<span>site</span></div>
+    <ul>
+      <li><a href="#">首頁</a></li>
+      <li><a href="#">作品</a></li>
+      <li><a href="#">關於</a></li>
+      <li><a href="#">聯絡</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="badge">✦ 歡迎來到我的頁面</div>
+    <h1>打造<br /><span class="gradient">令人驚艷</span>的體驗</h1>
+    <p class="subtitle">
+      這是一個簡潔、現代的起點。用它來展示你的作品、想法，或任何你想呈現給世界的東西。
+    </p>
+    <div class="buttons">
+      <a href="#" class="btn btn-primary">開始探索</a>
+      <a href="#" class="btn btn-outline">了解更多</a>
+    </div>
+  </section>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <h3>快速輕量</h3>
+      <p>純 HTML + CSS，無任何框架依賴，載入速度極快。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎨</div>
+      <h3>現代設計</h3>
+      <p>暗色系配色搭配漸層亮點，視覺層次分明。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📱</div>
+      <h3>響應式佈局</h3>
+      <p>在手機、平板、桌機上都能完美呈現。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🛠️</div>
+      <h3>輕鬆客製</h3>
+      <p>CSS 變數集中管理，修改配色只需改幾個數值。</p>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 mysite · 用 ❤️ 手工打造
+  </footer>
+
+</body>
+</html>
